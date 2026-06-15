@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// Latest 5 published posts, newest first.
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <section class="hero">
+    <h1>Hello 👋</h1>
+    <p class="hero__lead">
+      Welcome to my corner of the web. I write about what I’m building,
+      learning and thinking about.
+    </p>
+  </section>
+
+  <h2>Latest posts</h2>
+  {
+    posts.length === 0 ? (
+      <p>No posts yet — check back soon.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a class="post-card" href={`/blog/${post.id}/`}>
+              <h3 class="post-card__title">{post.data.title}</h3>
+              <p class="post-card__meta">
+                <FormattedDate date={post.data.pubDate} />
+              </p>
+              <p class="post-card__desc">{post.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <p style="margin-top:2rem;"><a href="/blog">View all posts →</a></p>
+</BaseLayout>

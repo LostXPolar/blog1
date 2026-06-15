@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR } from '../consts';
+---
+
+<BaseLayout title="About" description={`About ${AUTHOR}`}>
+  <h1>About</h1>
+  <p>
+    Hi, I’m {AUTHOR}. This is my personal blog, built with
+    <a href="https://astro.build">Astro</a>.
+  </p>
+  <p>
+    Replace this text with a little about yourself — what you do, what you
+    write about, and how people can reach you.
+  </p>
+</BaseLayout>
